@@ -1,4 +1,7 @@
 import { randomInt } from "node:crypto";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createServer, type Server as HttpServer } from "node:http";
 import cors from "cors";
 import express from "express";
@@ -25,6 +28,14 @@ export function createGameServer(opts: { rng?: () => number } = {}) {
   const app = express();
   app.use(cors());
   app.get("/health", (_req, res) => res.json({ ok: true }));
+
+  // Production: serve the built web client from this same server, so one Render service
+  // hosts both the game and the page (same origin, no CORS, no second deployment).
+  const clientDist = fileURLToPath(new URL("../../client/dist", import.meta.url));
+  if (existsSync(join(clientDist, "index.html"))) {
+    app.use(express.static(clientDist));
+    app.get("*", (_req, res) => res.sendFile(join(clientDist, "index.html")));
+  }
 
   const httpServer: HttpServer = createServer(app);
   const io = new Server<ClientToServer, ServerToClient>(httpServer, { cors: { origin: "*" } });

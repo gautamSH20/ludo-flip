@@ -1,7 +1,12 @@
 import { io, type Socket } from "socket.io-client";
 import type { ClientToServer, ServerToClient, Session } from "@ludo/shared";
 
-const url = import.meta.env.VITE_SERVER_URL ?? `${location.protocol}//${location.hostname}:3001`;
+// VITE_SERVER_URL wins if set (e.g. client on Vercel, server on Render).
+// In a production build the page is served by the game server itself, so use the same origin.
+// In dev, the server is on port 3001 of the same machine.
+const url =
+  import.meta.env.VITE_SERVER_URL ??
+  (import.meta.env.PROD ? location.origin : `${location.protocol}//${location.hostname}:3001`);
 export const socket: Socket<ServerToClient, ClientToServer> = io(url, { transports: ["websocket", "polling"] });
 
 const KEY = "ludo.session";

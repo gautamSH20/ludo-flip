@@ -83,6 +83,19 @@ The client never decides anything. It only sends intents (`roll_dice`, `move_tok
 
 The tests double as living examples of each rule: start with `shared/src/engine.test.ts`. Good files to read first: `shared/src/engine.ts` (the rules), `server/src/room.ts` (a match over time, including Flip), `client/src/useGame.ts` (the client's link to the server).
 
+## Deploying on Render (one service)
+
+The game server also serves the built web page, so a single Render web service hosts everything:
+
+| Setting | Value |
+| --- | --- |
+| Language | Node |
+| Root Directory | *(leave empty)* |
+| Build Command | `npm install --include=dev && npm run build -w client` |
+| Start Command | `npm run start -w server` |
+
+Open the service URL: it shows the game, and `/health` returns `{"ok":true}`. (To host the page on Vercel instead, set `VITE_SERVER_URL` to the Render URL when building the client.)
+
 ## Tests
 
 ```bash
