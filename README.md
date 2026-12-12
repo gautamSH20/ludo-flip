@@ -20,7 +20,7 @@ Open http://localhost:5173 in two different browsers (or a normal and a private 
 2. Browser 2: **Join Game**, enter the code. This player is Player B and gets the **Flip** button.
 3. Browser 1: **Start match**.
 
-To play from a phone on the same Wi-Fi, open `http://<your-PC-IP>:5173`. The client finds the server on the same machine automatically (override with `VITE_SERVER_URL`).
+To play from a phone on the same Wi-Fi, open `http://<your-PC-IP>:5173`. The client finds the server on the same machine automatically (override with `VITE_PROD_URL`).
 
 ## How the game plays
 
@@ -83,18 +83,11 @@ The client never decides anything. It only sends intents (`roll_dice`, `move_tok
 
 The tests double as living examples of each rule: start with `shared/src/engine.test.ts`. Good files to read first: `shared/src/engine.ts` (the rules), `server/src/room.ts` (a match over time, including Flip), `client/src/useGame.ts` (the client's link to the server).
 
-## Deploying on Render (one service)
+## Deploying
 
-The game server also serves the built web page, so a single Render web service hosts everything:
-
-| Setting | Value |
-| --- | --- |
-| Language | Node |
-| Root Directory | *(leave empty)* |
-| Build Command | `npm install --include=dev && npm run build -w client` |
-| Start Command | `npm run start -w server` |
-
-Open the service URL: it shows the game, and `/health` returns `{"ok":true}`. (To host the page on Vercel instead, set `VITE_SERVER_URL` to the Render URL when building the client.)
+- **Game server: Render** (web service). `render.yaml` sets it up: build `npm install --include=dev`, start `npm run start -w server`, health check `/health`. Copy its URL, e.g. `https://ludo-flip-server.onrender.com`.
+- **Client: Vercel** (static). Import the repo; `vercel.json` sets the build. Add the env var `VITE_PROD_URL` = the Render URL (no trailing slash), then deploy. Redeploy after changing it.
+- Locally, leave `VITE_PROD_URL` unset: the client uses the server on port 3001.
 
 ## Tests
 

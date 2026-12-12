@@ -29,7 +29,7 @@ export function createGameServer(opts: { rng?: () => number } = {}) {
   app.use(cors());
   app.get("/health", (_req, res) => res.json({ ok: true }));
 
-  // Production: serve the built web client from this same server, so one Render service
+  // Production: serve the built web client from this same server, so one service
   // hosts both the game and the page (same origin, no CORS, no second deployment).
   const clientDist = fileURLToPath(new URL("../../client/dist", import.meta.url));
   if (existsSync(join(clientDist, "index.html"))) {

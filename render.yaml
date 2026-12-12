@@ -1,0 +1,10 @@
+# Game server only (Socket.IO needs a long-running process).
+# The web client is deployed on Vercel; see vercel.json.
+services:
+  - type: web
+    name: ludo-flip-server
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev
+    startCommand: npm start -w server
+    healthCheckPath: /health
