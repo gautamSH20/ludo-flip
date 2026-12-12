@@ -86,7 +86,7 @@ The tests double as living examples of each rule: start with `shared/src/engine.
 ## Deploying
 
 - **Game server: Render** (web service). `render.yaml` sets it up: build `npm install --include=dev`, start `npm run start -w server`, health check `/health`. Copy its URL, e.g. `https://ludo-flip-server.onrender.com`.
-- **Client: Vercel** (static). Import the repo; `vercel.json` sets the build. Add the env var `VITE_PROD_URL` = the Render URL (no trailing slash), then deploy. Redeploy after changing it.
+- **Client: Vercel** (static). Import the repo; Set Root Directory to `client` and keep the default Vite build settings. Add the env var `VITE_PROD_URL` = the Render URL (no trailing slash), then deploy. Redeploy after changing it.
 - Locally, leave `VITE_PROD_URL` unset: the client uses the server on port 3001.
 
 ## Tests
